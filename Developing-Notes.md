@@ -1,0 +1,1 @@
+detect connection loss https://github.com/crossbario/autobahn-python/pull/263
