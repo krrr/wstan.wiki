@@ -1,6 +1,6 @@
-connection loss problem
-https://github.com/crossbario/autobahn-python/pull/263
-http://blog.stephencleary.com/2009/05/detection-of-half-open-dropped.html
+### Links
+* [Active probing](https://nymity.ch/active-probing/)
+* [Why auto-ping](http://blog.stephencleary.com/2009/05/detection-of-half-open-dropped.html)
 
 ### Wheels
 * https://github.com/jpillora/chisel
