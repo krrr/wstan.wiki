@@ -1,1 +1,1 @@
-Welcome to the wstan wiki!
+motivation: f*ck the GFW
