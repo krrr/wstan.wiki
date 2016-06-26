@@ -1,1 +1,1 @@
-motivation: f*ck the GFW
+f*ck the GFW
