@@ -1,4 +1,4 @@
-## upstart config (/etc/init/wstan.conf)
+## Ubuntu service config (/etc/init/wstan.conf)
 ```
 description     "wstan server"
 
@@ -7,7 +7,7 @@ stop on runlevel [!2345]
 
 exec wstan ...
 ```
-you log is at `/var/log/upstart/`
+log location: `/var/log/upstart/`
 
 
 ##TCP随机阻断
