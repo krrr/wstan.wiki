@@ -1,3 +1,15 @@
+## upstart config (/etc/init/wstan.conf)
+```
+description     "wstan server"
+
+start on runlevel [2345]
+stop on runlevel [!2345]
+
+exec wstan ...
+```
+you log is at `/var/log/upstart/`
+
+
 ##TCP随机阻断
 现象：建立连接之后在传输了一定量的数据后连接被完全阻断（在服务器抓包发现一直在重传，然后直接放弃，没有发RST。客户端由于协议设计问题会完全卡住）。似乎与端口无关。
 
