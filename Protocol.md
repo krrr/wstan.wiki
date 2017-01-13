@@ -15,7 +15,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pr
 
    |           Field       | Length(Bytes) |       Detail       |
    | :-------------------: | :-----------: | ------------------ |
-   |        CMD_REQ        |         1     | |
+   |          type         |        1      | CMD_REQ |
    |        timestamp      | 8 | ...|
    | SOCKS5 address header | ... | https://en.wikipedia.org/wiki/SOCKS#SOCKS5 |
    |          data         |   var.    | data to be sent to target |
@@ -27,7 +27,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pr
 
    |           Field       | Length(Bytes) |       Detail       |
    | :-------------------: | :-----------: | ------------------ |
-   |        CMD_REQ        |       1       | |
+   |          type         |       1       | CMD_DAT |
    |           data        |      var.     |  to be sent to target (wstan server in this case) or user-agent |
 
     There is no multiplexing. Once a request is accepted the tunnel (and underlying TCP conn.) will be exclusively used by it.
@@ -36,7 +36,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pr
 
    |           Field       | Length(Bytes) |       Detail       |
    | :-------------------: | :-----------: | ------------------ |
-   |         CMD_RST       |       1       |            |
+   |          type         |       1       | CMD_RST |
    | UTF-8 encoded string  |      var.     | contains reason (e.g. target server is down) if not started with 2 spaces |
    |           HMAC        |       10      | leftmost 10 bytes of hmac-sha1 of previous parts |
 
