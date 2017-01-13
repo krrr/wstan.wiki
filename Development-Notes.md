@@ -2,6 +2,7 @@
 * [Active probing](https://nymity.ch/active-probing/)
 * [Why auto-ping](http://blog.stephencleary.com/2009/05/detection-of-half-open-dropped.html)
 * http://blog.zorinaq.com/my-experience-with-the-great-firewall-of-china/
+* [shadowsocks one-time-auth](https://github.com/shadowsocks/shadowsocks-libev/issues/428)
 
 ### Wasted bandwidth sample
 * WS handshake request: 1 - (342 + 16) / 670 = 45%
