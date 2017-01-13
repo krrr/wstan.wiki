@@ -1,7 +1,7 @@
 wstan protocal is based on WebSocket, and every WS message is binary.
 
 ### Encryption
-Every WS message is encrypted using AES-128-CTR when SSL disabled. The nonce (16bytes) used by client encrypter comes from `Sec-WebSocket-Key` field of WS handshake header by default (compatible mode off). Otherwise `Cookie` field is appended with only one pair: key is `^_[A-Z]$` in regexp and value is base64 encoded nonce. The nonce used by client decrypter coms from ...
+Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pre-shared and also used by HMAC. The nonce (16bytes) used by client encrypter comes from `Sec-WebSocket-Key` field of WS handshake header by default (compatible mode off). Otherwise `Cookie` field is appended with only one pair: key is `^_[A-Z]$` in regexp and value is base64 encoded nonce. The nonce used by client decrypter coms from ...
 
 ### Commands
 | Command | Enum |                                           Meaning                                          |
@@ -19,7 +19,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The nonce (16
    |        timestamp      | 8 | ...|
    | SOCKS5 address header | ... | https://en.wikipedia.org/wiki/SOCKS#SOCKS5 |
    |          data         |   var.    | data to be sent to target |
-   |         HMAC          | 16      | hmac-sha1 of previous parts |
+   |         HMAC          |     10        | leftmost 10 bytes of hmac-sha1 of previous parts |
 
     Request message may be encoded into URI (`http://a.a/encoded-req`; encoding using url-safe base64 (substitutes `-` instead of `+` and `_` instead of `/` in the standard base64 alphabet))when doing WebSocket handshake.
 
@@ -38,7 +38,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The nonce (16
    | :-------------------: | :-----------: | ------------------ |
    |         CMD_RST       |       1       |            |
    | UTF-8 encoded string  |      var.     | contains reason (e.g. target server is down) if not started with 2 spaces |
-   |           HMAC        |       16      | hmac-sha1 of previous parts |
+   |           HMAC        |       10      | leftmost 10 bytes of hmac-sha1 of previous parts |
 
 
 ### States of tunnel
