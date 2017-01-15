@@ -33,7 +33,7 @@ Nonce (16bytes) used to encrypt will be generated and exchanged by following way
    |          data         |      var.     | to be sent to target |
    |          HMAC         |      10       | hmac-sha1 of previous parts (leftmost 10 bytes) |
 
-    Request message may be encoded into URI (`http://a.a/encoded-req`; encoding using url-safe base64 (substitutes `-` instead of `+` and `_` instead of `/` in the standard base64 alphabet))when doing WebSocket handshake.
+    Request message may be encoded into URI of WS handshake (`http://a.a/encoded-req`; encoding using url-safe base64 (substitutes `-` instead of `+` and `_` instead of `/` in the standard base64 alphabet)). Server should check timestamp and deny expired request (default timeout is 60s). Server may also remember accepted requests and deny reused nonce.
 
 * **Data message**:
 
