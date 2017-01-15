@@ -14,3 +14,4 @@ log location: `/var/log/upstart/`
 * client can't tell fake server (this would take a extra RTT; SSL combined authentication with key exchanging)
 * server may fail to tell fake client (remember reused nonce and timestamp is not enough)
 * fails if system clock of client and server is out of sync (the worst situation: your OpenVZ VPS has wrong time and you can't even change it)
+* exchanging of encryption nonce is complicated and badly designed
