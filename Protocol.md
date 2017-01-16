@@ -12,7 +12,7 @@ Nonce (16bytes) used to encrypt will be generated and exchanged by following way
   * **client**: randomly generated; passed to server by `Sec-WebSocket-Key` field of WS handshake request
   * **server**: calculated from `Sec-WebSocket-Key` (leftmost 16 bytes); passed to client by `Sec-WebSocket-Accept` field of WS handshake reply ([detail](https://en.wikipedia.org/wiki/WebSocket#Protocol_handshake))
 * Compatible mode
-  * **client**: randomly generated; passed to server by `Cookie` field that contains one pair: key is underscore plus and value is base64 encoded nonce.
+  * **client**: randomly generated; passed to server by `Cookie` field that contains one pair: the first is underscore plus `(last_byte_of_sha1_of_key % 26) + 65)`(e.g. `_A`), and the last is base64 encoded nonce.
   * **server**: leftmost 16 bytes of SHA1 of the encryptor nonce used by client; no exchange
 
 ### Commands
@@ -29,7 +29,10 @@ Nonce (16bytes) used to encrypt will be generated and exchanged by following way
    | :-------------------: | :-----------: | ------------------ |
    |          type         |       1       |       CMD_REQ      |
    |        timestamp      |       8       | seconds since epoch (double precision floating point number) |
-   | SOCKS5 address header |      var.     | https://en.wikipedia.org/wiki/SOCKS#SOCKS5 |
+   |        RESERVED       |       1       |    must be 0x00    |
+   |      address type     |       1       | 0x01=IPv4; 0x03=Domain name; 0x04=IPv6 |
+   |     target address    |      var.     | 4 bytes for IPv4; 1 byte of name length followed by the name for domain name; 16 bytes for IPv6 |
+   |      port number      |       2       |                    |
    |          data         |      var.     | to be sent to target |
    |          HMAC         |      10       | hmac-sha1 of previous parts (leftmost 10 bytes) |
 
