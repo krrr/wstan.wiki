@@ -10,7 +10,7 @@ Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pr
 Nonce (16bytes) used to encrypt will be generated and exchanged by following ways:
 * Default
   * **client**: randomly generated; passed to server by `Sec-WebSocket-Key` field of WS handshake request
-  * **server**: calculated from `Sec-WebSocket-Key`, equals `Sec-WebSocket-Accept` field of WS handshake reply (leftmost 16 bytes, [detail](https://en.wikipedia.org/wiki/WebSocket#Protocol_handshake); no exchange
+  * **server**: calculated from `Sec-WebSocket-Key`, equals `Sec-WebSocket-Accept` field of WS handshake reply (leftmost 16 bytes, [detail](https://en.wikipedia.org/wiki/WebSocket#Protocol_handshake)); no exchange
 * Compatible mode
   * **client**: randomly generated; passed to server by `Cookie` field that contains one pair: the first is underscore plus `(last_byte_of_sha1_of_key % 26) + 65)`(e.g. `_A`), and the last is base64 encoded nonce.
   * **server**: leftmost 16 bytes of SHA1 of the encryptor nonce used by client; no exchange
