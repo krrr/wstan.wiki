@@ -10,8 +10,9 @@ exec wstan ...
 log location: `/var/log/upstart/`
 
 ## Problems
+* TCP half-close is not supported
 * can't prevent attacker from modifying cipher text (only request frame has HMAC; data frame has no sequence number)
-* client can't tell fake server (this would take a extra RTT; SSL combined authentication with key exchanging)
+* client can't tell fake server (won't fix?)
 * server may fail to tell fake client (remember reused nonce and timestamp is not enough)
 * fails if system clock of client and server is out of sync (the worst situation: your OpenVZ VPS has wrong time and you can't even change it)
 * exchanging of encryption nonce is complicated and badly designed
