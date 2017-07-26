@@ -28,7 +28,7 @@ Nonce (16bytes) used to encrypt will be generated and exchanged by following way
    |          Field        | Length(Bytes) |       Detail       |
    | :-------------------: | :-----------: | ------------------ |
    |          type         |       1       |       CMD_REQ      |
-   |        timestamp      |       8       | seconds since epoch (double precision floating point number) |
+   |        timestamp      |       8       | seconds since epoch (the double type of C) |
    |        RESERVED       |       1       |    must be 0x00    |
    |      address type     |       1       | 0x01=IPv4; 0x03=Domain name; 0x04=IPv6 |
    |     target address    |      var.     | 4 bytes for IPv4; 1 byte of name length followed by the name for domain name; 16 bytes for IPv6 |
