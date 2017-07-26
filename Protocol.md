@@ -1,11 +1,11 @@
 wstan protocal is based on WebSocket, and every WS message is binary.
 
-`User-Agent <--socks5 or http--> (wstan)Client <--this protocol--> (wstan)Server <---> Target`
+`User-Agent <--SOCKS5/HTTP--> (wstan)Client <--this protocol--> (wstan)Server <---> Target`
 
-_the protocol always use network byte order (big-endian)_
+_the protocol uses network byte order (big-endian)_
 
 ### Encryption
-Every WS message is encrypted using AES-128-CTR when SSL disabled. The key is pre-shared and also used by HMAC.
+All WS messages are encrypted using AES-128-CTR when SSL disabled. The key is pre-shared and also used by HMAC.
 
 Nonce (16bytes) used to encrypt will be generated and exchanged by following ways:
 * Default
@@ -28,7 +28,7 @@ Nonce (16bytes) used to encrypt will be generated and exchanged by following way
    |          Field        | Length(Bytes) |       Detail       |
    | :-------------------: | :-----------: | ------------------ |
    |          type         |       1       |       CMD_REQ      |
-   |        timestamp      |       8       | seconds since epoch (the double type of C) |
+   |        timestamp      |       8       | seconds since epoch (the double type of C language) |
    |        RESERVED       |       1       |    must be 0x00    |
    |      address type     |       1       | 0x01=IPv4; 0x03=Domain name; 0x04=IPv6 |
    |     target address    |      var.     | 4 bytes for IPv4; 1 byte of name length followed by the name for domain name; 16 bytes for IPv6 |
