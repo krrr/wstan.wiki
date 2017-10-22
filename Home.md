@@ -9,6 +9,16 @@ exec wstan ...
 ```
 log location: `/var/log/upstart/`
 
+## HAProxy config
+```
+frontend http-in
+        mode http
+        bind ...
+        acl is_websocket hdr(Upgrade) -i WebSocket
+        use_backend wstan if is_websocket
+        default_backend real_http_server
+```
+
 ## Problems
 * TCP half-close is not supported
 * can't prevent attacker from modifying cipher text (only request frame has HMAC; data frame has no sequence number)
