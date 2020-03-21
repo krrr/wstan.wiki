@@ -9,14 +9,20 @@ exec wstan ...
 ```
 log location: `/var/log/upstart/`
 
-## HAProxy config
+## systemd config
 ```
-frontend http-in
-        mode http
-        bind ...
-        acl is_websocket hdr(Upgrade) -i WebSocket
-        use_backend wstan if is_websocket
-        default_backend real_http_server
+[Unit]
+Description=wstan server
+After=network.target
+
+
+[Service]
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStart=/usr/local/bin/wstan -s ws://HOST:4000/ab KEY --x-forward
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 ## Problems
