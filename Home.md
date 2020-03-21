@@ -26,3 +26,7 @@ frontend http-in
 * server may fail to tell fake client (remember reused nonce and timestamp is not enough)
 * fails if system clock of client and server is out of sync (the worst situation: your OpenVZ VPS has wrong time and you can't even change it)
 * exchanging of encryption nonce is complicated and badly designed
+
+
+## R.I.P TCP Fast Open
+it just doesn't work: https://squeeze.isobar.com/2019/04/11/the-sad-story-of-tcp-fast-open
