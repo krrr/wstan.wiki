@@ -7,7 +7,6 @@ After=network.target
 
 
 [Service]
-User=nobody
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 ExecStart=/usr/local/bin/wstan -s ws://HOST:4000/ab KEY --x-forward
