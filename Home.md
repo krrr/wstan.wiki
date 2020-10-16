@@ -1,15 +1,5 @@
-## Ubuntu service config (/etc/init/wstan.conf)
-```
-description     "wstan server"
-
-start on runlevel [2345]
-stop on runlevel [!2345]
-
-exec wstan ...
-```
-log location: `/var/log/upstart/`
-
-## systemd config
+## Systemd config
+location: `/etc/systemd/system/wstan.service`
 ```
 [Unit]
 Description=wstan server
@@ -17,6 +7,7 @@ After=network.target
 
 
 [Service]
+User=nobody
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 ExecStart=/usr/local/bin/wstan -s ws://HOST:4000/ab KEY --x-forward
@@ -24,6 +15,21 @@ ExecStart=/usr/local/bin/wstan -s ws://HOST:4000/ab KEY --x-forward
 [Install]
 WantedBy=multi-user.target
 ```
+
+## Caddy2 reverse proxy config
+match wstan traffic by URL path
+```
+http://example.com {
+        @ws {
+                not path /path/*
+        }
+
+        reverse_proxy /path/* localhost:4000
+
+        redir @ws https://example.com{uri} 301
+}
+```
+
 
 ## Problems
 * TCP half-close is not supported
